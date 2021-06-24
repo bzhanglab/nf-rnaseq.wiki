@@ -1,4 +1,14 @@
+# Introduction
+
 Welcome to the nf-rnaseq wiki!
 
-
-**Introduction**
+# Requirements
+Coming soon ...
+## Input files
+Coming soon ...
+## Hardware
+Coming soon ...
+## Software
+Coming soon ...
+### Operating System requirements
+Coming soon ...
