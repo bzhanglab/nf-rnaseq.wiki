@@ -6,11 +6,11 @@
     * [Bowtie2](Third-party-software#Bowtie2)
     * [RSEM](Third-party-software#RSEM)
   * [Preparing genome and gene annotation](Preparing-genome-and-gene-annotation)
-  * [Setting the Parameters](Setting-the-Parameters)
-    * BWA
-    * CIRI
-    * Bowtie2
-    * RSEM
+  * [Setting the Parameters](Parameters)
+    * [BWA](Parameters#BWA)
+    * [CIRI](Parameters#CIRI)
+    * [Bowtie2](Parameters#Bowtie2)
+    * [RSEM](Parameters#RSEM)
   * [Data processing steps](Data-processing-steps)
     * [circRNA identification](Data-processing-steps#circRNA-identification)
     * [Prepare index for linear and circRNA quantification](Data-processing-steps#Prepare-index-for-linear-and-circRNA-quantification)
