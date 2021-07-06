@@ -8,6 +8,8 @@
   * [Preparing genome and gene annotation](Preparing-genome-and-gene-annotation)
   * [Setting the Parameters](Setting-the-Parameters)
     * [General parameters](Setting-the-Parameters#General-Parameters)
+  * [Data processing steps](Data processing steps)
+    * []
   * [Outputs](Outputs)
 
 
