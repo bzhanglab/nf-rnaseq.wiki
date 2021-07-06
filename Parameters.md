@@ -1,16 +1,16 @@
 
-## BWA
+# BWA
 
-### [index](http://bio-bwa.sourceforge.net/bwa.shtml)
+## [index](http://bio-bwa.sourceforge.net/bwa.shtml)
 bwa index [-p prefix] [-a algoType] <in.db.fasta> ## Index database sequences in the FASTA format.
-#### OPTIONS:
+### OPTIONS:
 * -p Prefix of the output database [same as db filename]
 * -a Algorithm for constructing BWT index. 
 
-### [mem](http://bio-bwa.sourceforge.net/bwa.shtml)
+## [mem](http://bio-bwa.sourceforge.net/bwa.shtml)
 bwa mem [-aCHMpP] [-t nThreads] [-k minSeedLen] [-w bandWidth] [-d zDropoff] [-r seedSplitRatio] [-c maxOcc] [-A matchScore] [-B mmPenalty] [-O gapOpenPen] [-E gapExtPen] [-L clipPen] [-U unpairPen] [-R RGline] [-v verboseLevel] db.prefix reads.fq [mates.fq]
 
-#### OPTIONS:
+### OPTIONS:
 * -t INT	Number of threads [1]
 * -k INT	Minimum seed length. Matches shorter than INT will be missed. The alignment speed is usually insensitive to this value unless it significantly deviates 20. [19]
 * -w INT	Band width. Essentially, gaps longer than INT will not be found. Note that the maximum gap length is also affected by the scoring matrix and the hit length, not solely determined by this option. [100]
@@ -35,7 +35,7 @@ bwa mem [-aCHMpP] [-t nThreads] [-k minSeedLen] [-w bandWidth] [-d zDropoff] [-r
 
 
 
-### CIRI
+## CIRI
 
 perl CIRI2.pl -I in.sam -O outfile -F ref.fa (-R ref_dir/)
 
@@ -57,7 +57,7 @@ The arguments of [CIRI2](https://sourceforge.net/projects/ciri/files/CIRI2/) are
 * -T, --thread_num set number of threads for parallel running (default: 1)
 * -Q, --quiet keep quiet when running needed
 
-### Bowtie2
+## Bowtie2
 
 bowtie2 [options]* -x \<bt2-idx\> {-1 \<m1\> -2 \<m2\> | -U \<r\> | --interleaved \<i\> | --sra-acc \<acc\> | b \<bam\>} -S [\<sam\>]
 
@@ -86,13 +86,13 @@ Reads are unaligned BAM records sorted by read name. The --align-paired-reads an
 * -S <sam>
 File to write SAM alignments to. By default, alignments are written to the "standard out" or "stdout" filehandle (i.e. the console).
 
-### RSEM
+## RSEM
 
-#### rsem-extract-reference-transcripts
+### rsem-extract-reference-transcripts
 
 rsem-extract-reference-transcripts refName quiet gtfF sources hasMappingFile \[mappingFile\] chromosome_file_1 \[chromosome_file_2 ...\]
 
-#### [rsem-prepare-reference](https://deweylab.github.io/RSEM/rsem-prepare-reference.html)
+### [rsem-prepare-reference](https://deweylab.github.io/RSEM/rsem-prepare-reference.html)
 
 rsem-prepare-reference [options] reference_fasta_file(s) reference_name
 
@@ -172,12 +172,7 @@ Suppress the output of logging information. (Default: off)
 * -h/--help
 Show help information.
 
-
-
-
-
-
-#### [rsem-calculate-expression](https://deweylab.github.io/RSEM/rsem-calculate-expression.html)
+### [rsem-calculate-expression](https://deweylab.github.io/RSEM/rsem-calculate-expression.html)
 
 rsem-calculate-expression \[options\] --paired-end upstream_read_file(s) downstream_read_file(s) reference_name sample_name
 
