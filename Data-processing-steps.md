@@ -30,4 +30,5 @@
 ## run RSEM to do quantification for both linear and circular transcripts.
 * rsem-calculate-expression --bowtie2 --bowtie2-path bowtie2-2.3.3/ --paired-end RNAseq_R1.fastq RNAseq_R2.fastq RSEM_index/hg38 RSEM_results/RNAseq
 
-## Summarize RSEM output
+## Summarize RSEM output to gene and circRNA level
+* perl 5-summary-gene-quantification.pl
