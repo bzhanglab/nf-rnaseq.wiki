@@ -5,7 +5,7 @@
     * [CIRI](Third-party-software#CIRI)
     * [Bowtie2](Third-party-software#Bowtie2)
     * [RSEM](Third-party-software#RSEM)
-  * [Preparing genome and gene annotation](Preparing-genome-and-gene-annotation)
+  * [Preparing genome and annotation](Preparing-genome-and-gene-annotation)
     * [Genome](Preparing-genome-and-gene-annotation#Genome)
     * [Gene annotation](Preparing-genome-and-gene-annotation#Matched-gene-annotation)
     * [BWA index](BWA-index-of-selected-genome)
