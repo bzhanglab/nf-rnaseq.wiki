@@ -88,3 +88,163 @@ File to write SAM alignments to. By default, alignments are written to the "stan
 
 ### RSEM
 
+#### rsem-extract-reference-transcripts
+
+rsem-extract-reference-transcripts refName quiet gtfF sources hasMappingFile \[mappingFile\] chromosome_file_1 \[chromosome_file_2 ...\]
+
+#### [rsem-prepare-reference](https://deweylab.github.io/RSEM/rsem-prepare-reference.html)
+
+rsem-prepare-reference [options] reference_fasta_file(s) reference_name
+
+ARGUMENTS
+* reference_fasta_file(s)
+Either a comma-separated list of Multi-FASTA formatted files OR a directory name. If a directory name is specified, RSEM will read all files with suffix ".fa" or ".fasta" in this directory. The files should contain either the sequences of transcripts or an entire genome, depending on whether the '--gtf' option is used.
+
+* reference name
+The name of the reference used. RSEM will generate several reference-related files that are prefixed by this name. This name can contain path information (e.g. '/ref/mm9').
+
+OPTIONS
+* --gtf <file>
+If this option is on, RSEM assumes that 'reference_fasta_file(s)' contains the sequence of a genome, and will extract transcript reference sequences using the gene annotations specified in <file>, which should be in GTF format.
+
+* If this and '--gff3' options are off, RSEM will assume 'reference_fasta_file(s)' contains the reference transcripts. In this case, RSEM assumes that name of each sequence in the Multi-FASTA files is its transcript_id.
+
+* --gff3 <file>
+The annotation file is in GFF3 format instead of GTF format. RSEM will first convert it to GTF format with the file name 'reference_name.gtf'. Please make sure that 'reference_name.gtf' does not exist. (Default: off)
+
+* --gff3-RNA-patterns <pattern>
+<pattern> is a comma-separated list of transcript categories, e.g. "mRNA,rRNA". Only transcripts that match the <pattern> will be extracted. (Default: "mRNA")
+
+* --gff3-genes-as-transcripts
+This option is designed for untypical organisms, such as viruses, whose GFF3 files only contain genes. RSEM will assume each gene as a unique transcript when it converts the GFF3 file into GTF format.
+
+* --trusted-sources <sources>
+<sources> is a comma-separated list of trusted sources, e.g. "ENSEMBL,HAVANA". Only transcripts coming from these sources will be extracted. If this option is off, all sources are accepted. (Default: off)
+
+* --transcript-to-gene-map <file>
+Use information from <file> to map from transcript (isoform) ids to gene ids. Each line of <file> should be of the form:
+
+* --allele-to-gene-map <file>
+Use information from <file> to provide gene_id and transcript_id information for each allele-specific transcript. 
+
+* --polyA
+Add poly(A) tails to the end of all reference isoforms. The length of poly(A) tail added is specified by '--polyA-length' option. STAR aligner users may not want to use this option. (Default: do not add poly(A) tail to any of the isoforms)
+
+* --polyA-length <int>
+The length of the poly(A) tails to be added. (Default: 125)
+
+* --no-polyA-subset <file>
+Only meaningful if '--polyA' is specified. Do not add poly(A) tails to those transcripts listed in <file>. <file> is a file containing a list of transcript_ids. (Default: off)
+
+* --bowtie
+Build Bowtie indices. (Default: off)
+
+* --bowtie-path <path>
+The path to the Bowtie executables. (Default: the path to Bowtie executables is assumed to be in the user's PATH environment variable)
+
+* --bowtie2
+Build Bowtie 2 indices. (Default: off)
+
+* --bowtie2-path <path>
+The path to the Bowtie 2 executables. (Default: the path to Bowtie 2 executables is assumed to be in the user's PATH environment variable)
+
+* --star
+Build STAR indices. (Default: off)
+
+* --star-path <path>
+The path to STAR's executable. (Default: the path to STAR executable is assumed to be in user's PATH environment variable)
+
+* --star-sjdboverhang <int>
+Length of the genomic sequence around annotated junction. It is only used for STAR to build splice junctions database and not needed for Bowtie or Bowtie2. It will be passed as the --sjdbOverhang option to STAR. According to STAR's manual, its ideal value is max(ReadLength)-1, e.g. for 2x101 paired-end reads, the ideal value is 101-1=100. In most cases, the default value of 100 will work as well as the ideal value. (Default: 100)
+
+* --hisat2-hca
+Build HISAT2 indices on the transcriptome according to Human Cell Atlas (HCA) SMART-Seq2 pipeline. (Default: off)
+
+* --hisat2-path <path>
+The path to the HISAT2 executables. (Default: the path to HISAT2 executables is assumed to be in the user's PATH environment variable)
+
+* -p/--num-threads <int>
+Number of threads to use for building STAR's genome indices. (Default: 1)
+
+* -q/--quiet
+Suppress the output of logging information. (Default: off)
+
+* -h/--help
+Show help information.
+
+
+
+
+
+
+#### [rsem-calculate-expression](https://deweylab.github.io/RSEM/rsem-calculate-expression.html)
+
+rsem-calculate-expression \[options\] --paired-end upstream_read_file(s) downstream_read_file(s) reference_name sample_name
+
+ARGUMENTS
+* upstream_read_files(s)
+Comma-separated list of files containing single-end reads or upstream reads for paired-end data. By default, these files are assumed to be in FASTQ format. If the --no-qualities option is specified, then FASTA format is expected.
+
+* downstream_read_file(s)
+Comma-separated list of files containing downstream reads which are paired with the upstream reads. By default, these files are assumed to be in FASTQ format. If the --no-qualities option is specified, then FASTA format is expected.
+
+* input
+SAM/BAM/CRAM formatted input file. If "-" is specified for the filename, the input is instead assumed to come from standard input. RSEM requires all alignments of the same read group together. For paired-end reads, RSEM also requires the two mates of any alignment be adjacent. In addition, RSEM does not allow the SEQ and QUAL fields to be empty. See Description section for how to make input file obey RSEM's requirements.
+
+* reference_name
+The name of the reference used. The user must have run 'rsem-prepare-reference' with this reference_name before running this program.
+
+* sample_name
+The name of the sample analyzed. All output files are prefixed by this name (e.g., sample_name.genes.results)
+
+BASIC OPTIONS
+
+* --paired-end
+Input reads are paired-end reads. (Default: off)
+
+* --no-qualities
+Input reads do not contain quality scores. (Default: off)
+
+* --strandedness <none|forward|reverse>
+
+* -p/--num-threads <int>
+Number of threads to use. Both Bowtie/Bowtie2, expression estimation and 'samtools sort' will use this many threads. (Default: 1)
+
+* --alignments
+Input file contains alignments in SAM/BAM/CRAM format. The exact file format will be determined automatically. (Default: off)
+
+* --fai <file>
+If the header section of input alignment file does not contain reference sequence information, this option should be turned on. <file> is a FAI format file containing each reference sequence's name and length. Please refer to the SAM official website for the details of FAI format. (Default: off)
+
+* --bowtie2
+Use Bowtie 2 instead of Bowtie to align reads. 
+
+* --star
+Use STAR to align reads. 
+
+*  --hisat2-hca
+Use HISAT2 to align reads to the transcriptome according to Human Cell Atlast SMART-Seq2 pipeline. 
+
+* --append-names
+If gene_name/transcript_name is available, append it to the end of gene_id/transcript_id (separated by '_') in files 'sample_name.isoforms.results' and 'sample_name.genes.results'. (Default: off)
+
+* --seed <uint32>
+Set the seed for the random number generators used in calculating posterior mean estimates and credibility intervals. The seed must be a non-negative 32 bit integer. (Default: off)
+
+*  --single-cell-prior
+By default, RSEM uses Dirichlet(1) as the prior to calculate posterior mean estimates and credibility intervals.
+
+* --calc-pme
+Run RSEM's collapsed Gibbs sampler to calculate posterior mean estimates. (Default: off)
+
+* --calc-ci
+Calculate 95% credibility intervals and posterior mean estimates. The credibility level can be changed by setting '--ci-credibility-level'. (Default: off)
+
+* -q/--quiet
+Suppress the output of logging information. (Default: off)
+
+* -h/--help
+Show help information.
+
+* --version
+Show version information.
