@@ -27,7 +27,7 @@
 6. Build RSEM index using Bowtie2 as mapping tool and transcript from step 4 and mapping from step 5
     * rsem-prepare-reference -p 16 --transcript-to-gene-map gene_isoform_mapping_with_circular_rna_for_RSEM.txt --bowtie2 --bowtie2-path bowtie2-2.3.3/ GRCh38.d1.vd1.linear.and.circrna.as.pseudo.linear.transcripts.fa RSEM_index/hg38
 
-## run RSEM to do quantification for both linear and circular transcripts.
+## Run RSEM to do quantification for both linear and circular transcripts.
 * rsem-calculate-expression --bowtie2 --bowtie2-path bowtie2-2.3.3/ --paired-end RNAseq_R1.fastq RNAseq_R2.fastq RSEM_index/hg38 RSEM_results/RNAseq
 
 ## Summarize RSEM output to gene and circRNA level
