@@ -1,5 +1,5 @@
   * [Overview](Home)
-  * [Third party softwares](Third-arty-softwares)
+  * [Third party softwares](Third-party-softwares)
     * [Samtools](Third-party-softwares#Samtools)
     * [BWA](Third-party-softwares#BWA)
     * [CIRI](Third-party-softwares#CIRI)
