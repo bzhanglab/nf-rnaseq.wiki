@@ -1,10 +1,4 @@
   * [Overview](Home)
-  * [Third party softwares](Third-party-softwares)
-    * [Samtools](Third-party-softwares#Samtools)
-    * [BWA](Third-party-softwares#BWA)
-    * [CIRI](Third-party-softwares#CIRI)
-    * [Bowtie2](Third-party-softwares#Bowtie2)
-    * [RSEM](Third-party-softwares#RSEM)
   * [Preparing genome and annotation](Preparing-genome-and-gene-annotation)
     * [Genome](Preparing-genome-and-gene-annotation#Genome)
     * [Gene annotation](Preparing-genome-and-gene-annotation#Matched-gene-annotation)
@@ -15,5 +9,3 @@
     * [Run RSEM to quantifiy linear and circRNA isoforms](Data-processing-steps#Run-RSEM-to-quantifiy-linear-and-circRNA-isoforms)
     * [Summarize RSEM output](Data-processing-steps#Summarize-RSEM-output)
   * [Outputs](Outputs)
-
-

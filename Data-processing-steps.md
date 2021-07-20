@@ -1,23 +1,23 @@
 ## circRNA identification
-1. Map RNAseq to genome using bwa. The mapped sam will be used for circRNA calling.
+1. Map RNA-seq to genome using bwa. The mapped sam will be used for circRNA calling.
     * bwa mem -T 19 GRCh38.p13.genome.fa RNAseq_R1.fastq RNAseq_R2.fastq -o bwa-pe-for-CIRI.sam
 
 2. circRNA calling using CIRI.
     * perl CIRI2.pl 16 -I bwa-pe-for-CIRI.sam -O results_CIRI.txt -F GRCh38.p13.genome.fa -A gencode.v34.basic.annotation.gtf
 
 ## Prepare index for linear and circRNA quantification
-1. Add gene names to CIRI outputs by the inhouse script.
+1. Add gene names to CIRI outputs by the in-house script.
     * perl 1_add_gene_name_to_CIRI_results.pl
 
-2. Add circRNA to gene annotation in the gft format by the inhouse script.
+2. Add circRNA to gene annotation in the gft format by the in-house script.
     * perl 2_add_linear_circular_isoform_to_gtf.pl
 
 3. Extract both linear and circRNA transcripts using RSEM.
     * rsem-extract-reference-transcripts GRCh38.d1.vd1.linear.and.circrna.isoforms 0 gencode.v34.basic.annotation.gtf None 0 GRCh38.p13.genome.fa
 
-4. Transfer linear transcript of circRNA to psedo linear transcript. 
+4. Transfer linear transcript of circRNA to pseudo linear transcript. 
 
-    It will remove transcript with length less than reads length and any transcritps with “N”.
+    It will remove transcript with length less than reads length and any transcripts with “N”.
 
     * perl 3_circular_linear_to_psedo_linear.pl
 

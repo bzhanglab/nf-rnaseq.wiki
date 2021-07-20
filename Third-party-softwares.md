@@ -11,7 +11,7 @@ To run this total RNAseq analysis pipeline, your server should have Perl and R i
 
 ### CIRI
 * CIRI V2.0.6 is needed for circRNA calling.
-* It can download from sourceforge https://sourceforge.net/projects/ciri/files/CIRI2/
+* It can be downloaded from sourceforge https://sourceforge.net/projects/ciri/files/CIRI2/
 
 ### Bowtie2
 * Bowtie2 V2.3.3 is required for this pipeline.
@@ -19,5 +19,5 @@ To run this total RNAseq analysis pipeline, your server should have Perl and R i
 
 ### RSEM
 * RSEM V1.3.1 is required
-* It can download from https://github.com/deweylab/RSEM/releases/tag/v1.3.1
+* It can be downloaded from https://github.com/deweylab/RSEM/releases/tag/v1.3.1
 
