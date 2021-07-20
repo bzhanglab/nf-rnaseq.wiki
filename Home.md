@@ -13,14 +13,39 @@ their expression.
 The pipeline performs the following steps:
 
 1. Build BWA index
-2. Map RNAseq to genome using bwa. The mapped sam will be used for circRNA calling
+2. Map RNA-seq to genome using bwa. The mapped sam will be used for circRNA calling
 3. circRNA calling using CIRI
-4. Add gene names to CIRI outputs by the inhouse script
-5. Add circRNA to gene annotation in the gft format by the inhouse script
+4. Add gene names to CIRI outputs by the in-house script
+5. Add circRNA to gene annotation in the gft format by the in-house script
 6. Extract both linear and circRNA transcripts using RSEM
-7. Convert linear transcript of circRNA to pseudo linear transcript. It also removes transcript with length less than reads length and any transcritps with “N”
-8. Genetate transcript and gene mapping table for RSEM index
+7. Convert linear transcript of circRNA to pseudo linear transcript. It also removes transcript with length less than reads length and any transcripts with “N”
+8. Generate transcript and gene mapping table for RSEM index
 9. Build RSEM index using transcript from step 7 and mapping from step 8
 10. Run RSEM to perform gene and transcript quantification
 11. Summarize RSEM output
 12. Combine and summarize the results from all samples
+
+
+# Inputs
+
+The pipeline can process fastq files stored in GDC or locally/S3.
+
+* Input files are stored in GDC.
+  * Sample catalog file.  The pipeline uses the 
+  [default catalog file](https://github.com/ding-lab/CPTAC3.catalog/blob/master/CPTAC3.Catalog.dat)
+   for CPTAC3 samples if this file not provided, otherwise user should prepare a catalog file with similar format.
+  * Case ID file. A list of case IDs that needs to be processed. Each ID should be in a separate row.
+    The IDs must match the `case` column in the catalog file.
+
+* Input files are stored in local file system or S3.
+  * Sample catalog file with the following tsv format.
+   
+    | sample_name | RNAseq_R1                    | RNAseq_R2                     |
+    |-------------|------------------------------|-------------------------------|
+    | sample1     | /path/to/sample1_r1.fastq.gz | /path/to/sample1_r2.fastq.gz  |
+    | sample2     | /path/to/sample2_r1.fastq.gz | /path/to/sample2_r2.fastq.gz  |
+    | ...         | ...                          | ...                           |
+
+    Note: here the path can be absolute path in local file system or s3 path
+
+  * There is no case id file needed. 

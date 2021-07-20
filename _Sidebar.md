@@ -8,4 +8,5 @@
     * [Prepare index for linear and circRNA quantification](Data-processing-steps#Prepare-index-for-linear-and-circRNA-quantification)
     * [Run RSEM to quantifiy linear and circRNA isoforms](Data-processing-steps#Run-RSEM-to-quantifiy-linear-and-circRNA-isoforms)
     * [Summarize RSEM output](Data-processing-steps#Summarize-RSEM-output)
+  * [Parameters](Pipeline-parameters)
   * [Outputs](Outputs)
